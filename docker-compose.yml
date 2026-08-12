@@ -1,0 +1,12 @@
+services:
+  panel:
+    build: .
+    env_file: ${ENV_FILE:-.env}
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      HTTP_ADDR: ":8080"
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

@@ -1,0 +1,9 @@
+.git
+.gitignore
+.env
+data
+bin
+web/node_modules
+web/dist
+*.md
+.DS_Store

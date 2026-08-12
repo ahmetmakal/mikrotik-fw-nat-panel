@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-bg: #0c1117;
+  --color-elev: #131a22;
+  --color-soft: #1a2330;
+  --color-input: #0a1018;
+  --color-line: #243041;
+  --color-ink: #e8eef6;
+  --color-mute: #8b9bb0;
+  --color-accent: #3d9cf0;
+  --color-accent-2: #2a7ec7;
+  --color-ok: #3ecf8e;
+  --color-warn: #e6b84d;
+  --color-danger: #e85d5d;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply m-0 bg-bg font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 10% -10%, #1a2a3d 0%, transparent 55%),
+      radial-gradient(900px 500px at 100% 0%, #132433 0%, transparent 50%);
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--color-ink);
+    caret-color: var(--color-accent);
+    box-shadow: 0 0 0 1000px var(--color-input) inset;
+    transition: background-color 99999s ease-in-out 0s;
+    border: 1px solid var(--color-line);
+  }
+}

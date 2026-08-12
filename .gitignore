@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.env.local
+data/
+*.db
+web/node_modules/
+web/dist/
+bin/
+*.exe
+.idea/
+.vscode/
